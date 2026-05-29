@@ -63,7 +63,7 @@ Once installed, it opens in fullscreen with its own icon and works completely of
 
 This project is designed to be deployed easily on Vercel.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/your-username/micro-mood)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Gee-tabs/micro-mood)
 
 ## License
 
