@@ -1,0 +1,287 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ========================================
+   MICRO MOOD — Calming, Soft, Beautiful Theme
+   Fully self-contained Tailwind v4 + shadcn variables
+   ======================================== */
+
+:root {
+  --background: #f8f6f1;
+  --foreground: #2c2923;
+  --card: #fefcf7;
+  --card-foreground: #2c2923;
+  --popover: #fefcf7;
+  --popover-foreground: #2c2923;
+  --primary: #6f8c7d;
+  --primary-foreground: #f8f6f1;
+  --secondary: #e8e2d6;
+  --secondary-foreground: #3f3a32;
+  --muted: #e8e2d6;
+  --muted-foreground: #6b665c;
+  --accent: #e0e8e2;
+  --accent-foreground: #3f3a32;
+  --destructive: #b56c5f;
+  --destructive-foreground: #f8f6f1;
+  --border: #e2d9c9;
+  --input: #e2d9c9;
+  --ring: #6f8c7d;
+  --chart-1: #6f8c7d;
+  --chart-2: #9a8f7a;
+  --chart-3: #b38b6f;
+  --chart-4: #8a9a8b;
+  --chart-5: #a38b9a;
+  --radius: 1rem;
+
+  /* shadcn semantic tokens (required for components) */
+  --sidebar: #f8f6f1;
+  --sidebar-foreground: #2c2923;
+  --sidebar-primary: #6f8c7d;
+  --sidebar-primary-foreground: #f8f6f1;
+  --sidebar-accent: #e0e8e2;
+  --sidebar-accent-foreground: #3f3a32;
+  --sidebar-border: #e2d9c9;
+  --sidebar-ring: #6f8c7d;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+.dark {
+  --background: #121410;
+  --foreground: #e8e4d9;
+  --card: #1a1c18;
+  --card-foreground: #e8e4d9;
+  --popover: #1a1c18;
+  --popover-foreground: #e8e4d9;
+  --primary: #8fa897;
+  --primary-foreground: #121410;
+  --secondary: #2a2c27;
+  --secondary-foreground: #d4cfc1;
+  --muted: #2a2c27;
+  --muted-foreground: #9a9588;
+  --accent: #252821;
+  --accent-foreground: #d4cfc1;
+  --destructive: #c18b7e;
+  --destructive-foreground: #121410;
+  --border: #33362f;
+  --input: #33362f;
+  --ring: #8fa897;
+  --chart-1: #8fa897;
+  --chart-2: #b8a98a;
+  --chart-3: #c8a07e;
+  --chart-4: #8fa89b;
+  --chart-5: #b89aa8;
+
+  --sidebar: #1a1c18;
+  --sidebar-foreground: #e8e4d9;
+  --sidebar-primary: #8fa897;
+  --sidebar-primary-foreground: #121410;
+  --sidebar-accent: #252821;
+  --sidebar-accent-foreground: #d4cfc1;
+  --sidebar-border: #33362f;
+  --sidebar-ring: #8fa897;
+}
+
+/* Map CSS vars to Tailwind theme for @apply support (v4) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "tnum", "ss01";
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ========================================
+   Calm, beautiful component styles
+   ======================================== */
+
+.mood-btn {
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), 
+              box-shadow 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+              background-color 0.2s ease;
+  will-change: transform;
+}
+
+.mood-btn:hover {
+  transform: scale(1.04) translateY(-1px);
+  box-shadow: 0 10px 25px -8px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.06);
+}
+
+.mood-btn:active {
+  transform: scale(0.97);
+}
+
+.mood-btn.selected {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 3px var(--primary), 0 15px 30px -10px rgb(0 0 0 / 0.12);
+  z-index: 10;
+}
+
+.tag-pill {
+  transition: all 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tag-pill:hover {
+  transform: translateY(-1px);
+}
+
+.tag-pill.selected {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.voice-wave {
+  transition: height 80ms linear;
+}
+
+.entry-card {
+  transition: transform 0.2s cubic-bezier(0.23, 1.0, 0.32, 1), 
+              box-shadow 0.2s cubic-bezier(0.23, 1.0, 0.32, 1);
+}
+
+.entry-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 35px -12px rgb(0 0 0 / 0.1), 0 4px 12px -4px rgb(0 0 0 / 0.06);
+}
+
+/* Heatmap squares */
+.heatmap-cell {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  border-radius: 3px;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  z-index: 20;
+}
+
+/* Calendar day cells */
+.calendar-day {
+  transition: all 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  border-radius: 10px;
+}
+
+.calendar-day:hover {
+  background-color: var(--accent);
+  transform: scale(1.015);
+}
+
+.calendar-day.has-entry {
+  font-weight: 500;
+}
+
+/* Blueprint bars */
+.blueprint-bar {
+  transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Soft scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--muted-foreground);
+  opacity: 0.3;
+  border-radius: 20px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary);
+  opacity: 0.5;
+}
+
+/* Focus styles that feel gentle */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Dialog / modal polish */
+.dialog-content {
+  animation: fadeInScale 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Record button pulse */
+.record-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Gentle empty state */
+.empty-state {
+  animation: gentleFade 0.4s ease;
+}
+
+@keyframes gentleFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
